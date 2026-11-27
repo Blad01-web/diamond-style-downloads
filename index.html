@@ -103,6 +103,38 @@
       border-radius: 10px;
       margin-bottom: 12px;
     }
+    .share-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-share, .btn-whatsapp {
+      flex: 1;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 12px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    .btn-share {
+      background-color: rgba(212, 175, 55, 0.14);
+      color: #f3d06b;
+    }
+    .btn-whatsapp {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #f5f5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .share-feedback {
+      font-size: 12px;
+      color: #f3d06b;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
     .btn-contact {
       display: block;
       width: 100%;
@@ -183,6 +215,14 @@
       Diamond Style v1.0 – GitHub
     </a>
 
+    <div class="share-row">
+      <button type="button" class="btn-share" id="shareBtn">Partager</button>
+      <a class="btn-whatsapp" href="https://wa.me/?text=T%C3%A9l%C3%A9chargez%20Diamond%20Style%20v1.0%20pour%20Android%20%3A%20https%3A%2F%2Fdiamond-style-downloads.bladdiamond6.workers.dev%2F" target="_blank" rel="noopener noreferrer">
+        WhatsApp
+      </a>
+    </div>
+    <div class="share-feedback" id="shareFeedback"></div>
+
     <a class="btn-contact" href="mailto:bladdiamond6@gmail.com?subject=Contact%20Diamond%20Style">
       Contacter : bladdiamond6@gmail.com
     </a>
@@ -206,5 +246,38 @@
       <a href="mentions-legales.html">Mentions légales</a>
     </div>
   </div>
+
+  <script>
+    const shareBtn = document.getElementById("shareBtn");
+    const shareFeedback = document.getElementById("shareFeedback");
+    const shareUrl = "https://diamond-style-downloads.bladdiamond6.workers.dev/";
+    const shareData = {
+      title: "Diamond Style v1.0 – Téléchargement Officiel",
+      text: "Téléchargez l'application officielle Diamond Style v1.0 pour Android :",
+      url: shareUrl
+    };
+
+    shareBtn.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          shareFeedback.textContent = "Partage ouvert.";
+        } catch (err) {
+          if (err && err.name !== "AbortError") {
+            shareFeedback.textContent = "Partage annulé ou indisponible.";
+          }
+        }
+      } else if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          shareFeedback.textContent = "Lien copié dans le presse-papiers.";
+        } catch (err) {
+          shareFeedback.textContent = shareUrl;
+        }
+      } else {
+        shareFeedback.textContent = shareUrl;
+      }
+    });
+  </script>
 </body>
 </html>
