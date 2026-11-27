@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://diamond-style-downloads.bladdiamond6.workers.dev/sitemap.xml
