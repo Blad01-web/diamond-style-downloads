@@ -52,20 +52,38 @@
     .legal-links{border-top:1px solid var(--line);margin-top:14px;padding-top:18px;font-size:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
     .legal-links span{color:#55534d}
     a:focus-visible,button:focus-visible{outline:2px solid var(--light);outline-offset:3px}
+    .app{display:flex;align-items:center;gap:16px;text-align:left;margin-bottom:18px}
+    .app img{width:92px;height:92px;border-radius:50%;box-shadow:0 0 30px rgba(168,85,247,.55)}
+    .app h1{font-size:30px;margin:0 0 2px}
+    .app p{color:var(--light);font-size:14px}
+    .next{background:var(--panel);border:1px solid #a866f5;border-radius:12px;padding:12px 14px;font-size:14px;text-align:left;margin-top:12px}
+    .about{font-family:Georgia,serif;font-weight:400;font-size:20px;color:var(--light);text-align:left;margin:8px 0 10px}
+    .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-bottom:18px}
+    .shots img{width:82%;height:auto;flex:none;border-radius:16px;scroll-snap-align:start;border:1px solid var(--line)}
+    .card .subtitle{text-align:left;margin:0 0 18px;max-width:none}
   </style>
 </head>
 <body>
   <div class="card">
-    <img class="logo" src="logo.png" alt="" width="640" height="640">
-    <span class="badge">Android • Version officielle</span>
-    <h1 class="title">Diamond Style</h1>
-    <p class="subtitle">Téléchargez l'application officielle Diamond Style pour Android afin d'explorer l'espace style, les créations et les boutiques en ligne.</p>
+    <header class="app">
+      <img src="logo.png" alt="" width="640" height="640">
+      <div><h1>Diamond Style</h1><p>Application Android officielle</p></div>
+    </header>
 
-    <a class="btn-primary" href="https://github.com/Blad01-web/diamond-style-downloads/releases/download/v1.0/Diamond-style-v1.0.apk" download>
-      Télécharger Diamond Style v1.0
-    </a>
+    <a class="btn-primary" id="installBtn" href="https://github.com/Blad01-web/diamond-style-downloads/releases/download/v1.0/Diamond-style-v1.0.apk" download>Installer</a>
+    <p class="next" id="next" role="status" hidden><strong>Téléchargement lancé.</strong> Quand il est terminé, ouvrez le fichier <code>Diamond-style-v1.0.apk</code>, puis touchez <strong>Installer</strong>.</p>
 
     <div class="meta">Fichier APK • 38 MB • Tag v1.0</div>
+
+    <h2 class="about">Aperçu</h2>
+    <div class="shots">
+      <img src="capture-1.jpg" alt="Flux Diamond : tout en un, dans une seule application" width="627" height="628">
+      <img src="capture-2.jpg" alt="Explorez, regardez, partagez : profil, badges et portefeuille" width="624" height="628">
+      <img src="capture-3.jpg" alt="Connectez-vous au monde : carte de la communauté" width="627" height="622">
+      <img src="capture-4.jpg" alt="Vivez le sport et la passion : vidéos" width="624" height="622">
+    </div>
+    <h2 class="about">À propos</h2>
+    <p class="subtitle">Explorez l'espace style, les créations et les boutiques en ligne.</p>
 
     <a class="btn-secondary" href="https://github.com/Blad01-web/diamond-style-downloads/releases/tag/v1.0" target="_blank" rel="noopener noreferrer">
       Diamond Style v1.0 – GitHub
@@ -94,7 +112,7 @@
     <div class="section-box">
       <h2>Comment installer l'APK sur Android&nbsp;:</h2>
       <ol>
-        <li>Appuyez sur <strong>Télécharger Diamond Style v1.0</strong> et attendez la fin du téléchargement (38 MB).</li>
+        <li>Appuyez sur <strong>Installer</strong> en haut de la page et attendez la fin du téléchargement (38 MB).</li>
         <li>Ouvrez le fichier <code>Diamond-style-v1.0.apk</code> depuis vos notifications ou le dossier <em>Téléchargements</em>.</li>
         <li>Si Android le demande, autorisez l'installation depuis votre navigateur, puis appuyez sur <strong>Installer</strong>.</li>
       </ol>
@@ -110,6 +128,8 @@
   </div>
 
   <script>
+    document.getElementById("installBtn").addEventListener("click", () => { document.getElementById("next").hidden = false; });
+
     const shareBtn = document.getElementById("shareBtn");
     const shareFeedback = document.getElementById("shareFeedback");
     const shareUrl = "https://diamond-style-downloads.bladdiamond6.workers.dev/";
