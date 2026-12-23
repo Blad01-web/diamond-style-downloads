@@ -71,9 +71,33 @@
     .stats strong{display:block;font-family:Georgia,serif;font-weight:400;font-size:28px;color:var(--light)}
     .stats span{font-size:12px;color:var(--muted)}
     .stats[hidden]{display:none}
-    .world img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
-    .world{margin-top:8px}
-    .world figcaption{font-size:11px;color:var(--muted);margin-top:8px}
+    .dash{text-align:left;margin:14px 0}
+    .dash h2{font-family:Georgia,serif;font-weight:400;font-size:23px;color:var(--light)}
+    .dash .lead{font-size:13px;color:var(--muted);margin-bottom:12px}
+    .dash h3{font-size:14px;margin-bottom:12px}
+    .panel,.kpis>div{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+    .panel{padding:14px;margin-bottom:10px}
+    .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+    .panel .kpis{margin:0}
+    .kpis>div{padding:12px;text-align:center}
+    .kpis strong{display:block;font-size:22px;color:var(--light)}
+    .kpis span{font-size:11px;color:var(--muted)}
+    .ages{display:flex;align-items:center;gap:16px}
+    .donut{flex:none;width:140px;height:140px;border-radius:50%;background:conic-gradient(#f2b824 0 24.1%,#7c22d6 0 89.4%,#a879f5 0);display:grid;place-items:center}
+    .donut span{width:88px;height:88px;border-radius:50%;background:var(--panel);display:grid;place-content:center;text-align:center;font-size:11px}
+    .donut b{display:block;font-size:24px}
+    .dash ul{list-style:none}
+    .dash .ages li,.dash .keep li{counter-increment:none;padding-left:18px;margin-top:8px;font-size:12px}
+    .dash .ages li::before,.dash .keep li::before{content:"";width:10px;height:10px;border:0;background:var(--c,#f2b824);top:4px}
+    .ages li b{display:block;font-size:17px}
+    .bar p{display:flex;justify-content:space-between;font-size:12px;margin:8px 0 4px}
+    .bar i{display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.07)}
+    .bar em{display:block;height:100%;border-radius:8px;min-width:4px}
+    .dash table{width:100%;font-size:12px;border-collapse:collapse}
+    .dash td{padding:6px 3px;border-top:1px solid var(--line)}
+    .dash svg{width:100%;height:auto;font-size:9px;fill:#b6adc6}
+    .dash svg .v{fill:#f6dc8a}
+    .src{font-size:11px;color:var(--muted)}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Diamond Style", "operatingSystem": "Android", "applicationCategory": "LifestyleApplication", "softwareVersion": "1.1", "description": "Téléchargez Diamond Style v1.1 pour Android : mode et style, vidéos, actualités, communauté et boutiques en ligne.", "url": "https://diamond-style-downloads.bladdiamond6.workers.dev/", "image": "https://diamond-style-downloads.bladdiamond6.workers.dev/logo.png", "screenshot": ["https://diamond-style-downloads.bladdiamond6.workers.dev/capture-1.jpg", "https://diamond-style-downloads.bladdiamond6.workers.dev/capture-2.jpg", "https://diamond-style-downloads.bladdiamond6.workers.dev/capture-3.jpg", "https://diamond-style-downloads.bladdiamond6.workers.dev/capture-4.jpg"], "downloadUrl": "https://github.com/Blad01-web/diamond-style-downloads/releases/download/v1.1/app-release.apk"}</script>
 </head>
@@ -127,10 +151,19 @@
       </ol>
     </div>
 
-    <figure class="world">
-      <a href="population-2026.jpg"><img src="population-2026.jpg" alt="Population mondiale 2026 : environ 8,3 milliards d'habitants" width="1672" height="941" loading="lazy"></a>
-      <figcaption>Touchez l'image pour l'agrandir. Correction : les Amériques représentent environ 12,8 % de la population (1,06 milliard), l'Asie 58,6 % et l'Afrique 19,1 % (<a href="https://www.worldometers.info/world-population/population-by-region/" target="_blank" rel="noopener noreferrer">Worldometer</a>).</figcaption>
-    </figure>
+    <section class="dash" aria-label="Population mondiale 2026">
+      <h2>🌍 Population mondiale — 2026</h2>
+      <p class="lead">Une planète, plus de 8 milliards d'habitants</p>
+      <div class="kpis"><div><strong>8,3 Md</strong><span>Population mondiale</span></div><div><strong>195</strong><span>Pays (193 membres de l'ONU + 2 observateurs)</span></div><div><strong>+0,84 %</strong><span>Croissance annuelle</span></div><div><strong>+2,27 %</strong><span>Afrique : la croissance la plus rapide</span></div></div>
+      <div class="panel"><h3>Répartition par âge</h3><div class="ages"><div class="donut"><span><b>8,3</b>milliards</span></div>
+        <ul><li style="--c:#f2b824">0–14 ans<b>24,1 %</b>≈ 2,0 Md</li><li style="--c:#7c22d6">15–64 ans<b>65,3 %</b>≈ 5,4 Md</li><li style="--c:#a879f5">65 ans et +<b>10,6 %</b>≈ 0,9 Md</li></ul></div></div>
+      <div class="panel"><h3>Population par région</h3><div class="bar"><p><b>Asie</b><span>4,86 Md • 58,6 %</span></p><i><em style="width:100.0%;background:#f2b824"></em></i></div><div class="bar"><p><b>Afrique</b><span>1,58 Md • 19,1 %</span></p><i><em style="width:32.6%;background:#3b82f6"></em></i></div><div class="bar"><p><b>Amériques</b><span>1,06 Md • 12,8 %</span></p><i><em style="width:21.8%;background:#f08c1e"></em></i></div><div class="bar"><p><b>Europe</b><span>0,74 Md • 9,0 %</span></p><i><em style="width:15.4%;background:#9333ea"></em></i></div><div class="bar"><p><b>Océanie</b><span>0,05 Md • 0,6 %</span></p><i><em style="width:1.0%;background:#c084fc"></em></i></div></div>
+      <div class="panel"><h3>Répartition par sexe</h3><div class="kpis"><div><strong>50,3 %</strong><span>Hommes (≈ 4,17 Md)</span></div><div><strong>49,7 %</strong><span>Femmes (≈ 4,13 Md)</span></div></div></div>
+      <div class="panel"><h3>🏆 Les 5 pays les plus peuplés</h3><table><tr><td>1</td><td>🇮🇳 Inde</td><td>1,48 Md</td><td>17,8 %</td></tr><tr><td>2</td><td>🇨🇳 Chine</td><td>1,41 Md</td><td>17,0 %</td></tr><tr><td>3</td><td>🇺🇸 États-Unis</td><td>0,35 Md</td><td>4,2 %</td></tr><tr><td>4</td><td>🇮🇩 Indonésie</td><td>0,29 Md</td><td>3,5 %</td></tr><tr><td>5</td><td>🇵🇰 Pakistan</td><td>0,26 Md</td><td>3,1 %</td></tr></table></div>
+      <div class="panel"><h3>Évolution de la population</h3><svg viewBox="-6 0 346 155" role="img" aria-label="Population mondiale de 1960 à 2026"><line x1="30" x2="310" y1="130" y2="130" stroke="rgba(176,118,255,.2)"/><text x="-4" y="134">0 Md</text><line x1="30" x2="310" y1="106" y2="106" stroke="rgba(176,118,255,.2)"/><text x="-4" y="110">2 Md</text><line x1="30" x2="310" y1="82" y2="82" stroke="rgba(176,118,255,.2)"/><text x="-4" y="86">4 Md</text><line x1="30" x2="310" y1="58" y2="58" stroke="rgba(176,118,255,.2)"/><text x="-4" y="62">6 Md</text><line x1="30" x2="310" y1="34" y2="34" stroke="rgba(176,118,255,.2)"/><text x="-4" y="38">8 Md</text><polyline fill="none" stroke="#f2b824" stroke-width="3" points="30,94 115,77 200,56 285,35 310,30"/><circle cx="30" cy="94" r="4" fill="#f6dc8a"/><text x="30" y="148" text-anchor="middle">1960</text><text x="38" y="85" text-anchor="middle" class="v">3,02</text><circle cx="115" cy="77" r="4" fill="#f6dc8a"/><text x="115" y="148" text-anchor="middle">1980</text><text x="115" y="68" text-anchor="middle" class="v">4,45</text><circle cx="200" cy="56" r="4" fill="#f6dc8a"/><text x="200" y="148" text-anchor="middle">2000</text><text x="200" y="47" text-anchor="middle" class="v">6,17</text><circle cx="285" cy="35" r="4" fill="#f6dc8a"/><text x="285" y="148" text-anchor="middle">2020</text><text x="285" y="26" text-anchor="middle" class="v">7,89</text><circle cx="310" cy="30" r="4" fill="#f6dc8a"/><text x="310" y="148" text-anchor="middle">2026</text><text x="310" y="21" text-anchor="middle" class="v">8,3</text></svg></div>
+      <div class="panel"><h3>💡 À retenir</h3><ul class="keep"><li>Environ 8,3 milliards d'habitants en 2026</li><li>65,3 % ont entre 15 et 64 ans</li><li>L'Asie reste le continent le plus peuplé (58,6 %)</li></ul></div>
+      <p class="src">Estimations 2026 d'après les projections de l'ONU (World Population Prospects 2024), via <a href="https://www.worldometers.info/world-population/">Worldometer</a>, <a href="https://m.statisticstimes.com/demographics/world-sex-ratio.php">StatisticsTimes</a> et <a href="https://worldpopulationpyramid.com/">World Population Pyramid</a>. Données consultées le 23 décembre 2026.</p>
+    </section>
 
     <div class="stats" hidden>
       <div id="visitBox" hidden><strong id="visitCount">…</strong><span>Visites</span></div>
