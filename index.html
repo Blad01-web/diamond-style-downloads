@@ -70,6 +70,10 @@
     .stats>div[hidden]{display:none}
     .stats strong{display:block;font-family:Georgia,serif;font-weight:400;font-size:28px;color:var(--light)}
     .stats span{font-size:12px;color:var(--muted)}
+    .stats[hidden]{display:none}
+    .world img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
+    .world{margin-top:8px}
+    .world figcaption{font-size:11px;color:var(--muted);margin-top:8px}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Diamond Style", "operatingSystem": "Android", "applicationCategory": "LifestyleApplication", "softwareVersion": "1.1", "description": "Téléchargez Diamond Style v1.1 pour Android : mode et style, vidéos, actualités, communauté et boutiques en ligne.", "url": "https://diamond-style-downloads.bladdiamond6.workers.dev/", "image": "https://diamond-style-downloads.bladdiamond6.workers.dev/logo.png", "screenshot": ["https://diamond-style-downloads.bladdiamond6.workers.dev/capture-1.jpg", "https://diamond-style-downloads.bladdiamond6.workers.dev/capture-2.jpg", "https://diamond-style-downloads.bladdiamond6.workers.dev/capture-3.jpg", "https://diamond-style-downloads.bladdiamond6.workers.dev/capture-4.jpg"], "downloadUrl": "https://github.com/Blad01-web/diamond-style-downloads/releases/download/v1.1/app-release.apk"}</script>
 </head>
@@ -123,8 +127,12 @@
       </ol>
     </div>
 
-    <div class="stats">
-      <div><strong id="dlCount">…</strong><span>Téléchargements</span></div>
+    <figure class="world">
+      <a href="population-2026.jpg"><img src="population-2026.jpg" alt="Population mondiale 2026 : environ 8,3 milliards d'habitants" width="1672" height="941" loading="lazy"></a>
+      <figcaption>Touchez l'image pour l'agrandir. Correction : les Amériques représentent environ 12,8 % de la population (1,06 milliard), l'Asie 58,6 % et l'Afrique 19,1 % (<a href="https://www.worldometers.info/world-population/population-by-region/" target="_blank" rel="noopener noreferrer">Worldometer</a>).</figcaption>
+    </figure>
+
+    <div class="stats" hidden>
       <div id="visitBox" hidden><strong id="visitCount">…</strong><span>Visites</span></div>
     </div>
 
@@ -175,19 +183,6 @@
     // Code GoatCounter (vide tant que le compte n'est pas créé)
     const GOAT = "";
     const fmt = n => n.toLocaleString("fr-FR");
-    async function updateDownloads() {
-      try {
-        const r = await fetch("https://api.github.com/repos/Blad01-web/diamond-style-downloads/releases?per_page=100");
-        if (!r.ok) throw new Error(r.status);
-        let total = 0;
-        for (const rel of await r.json())
-          for (const a of rel.assets) if (a.name.endsWith(".apk")) total += a.download_count;
-        document.getElementById("dlCount").textContent = fmt(total);
-      } catch (e) {
-        const el = document.getElementById("dlCount");
-        if (el.textContent === "…") el.textContent = "—";
-      }
-    }
     async function updateVisits() {
       try {
         const r = await fetch("https://" + GOAT + ".goatcounter.com/counter/TOTAL.json");
@@ -197,14 +192,13 @@
         document.getElementById("visitCount").textContent = "—";
       }
     }
-    updateDownloads();
-    setInterval(updateDownloads, 300000);
     if (GOAT) {
       const t = document.createElement("script");
       t.async = true;
       t.src = "https://gc.zgo.at/count.js";
       t.dataset.goatcounter = "https://" + GOAT + ".goatcounter.com/count";
       document.body.appendChild(t);
+      document.querySelector(".stats").hidden = false;
       document.getElementById("visitBox").hidden = false;
       updateVisits();
     }
