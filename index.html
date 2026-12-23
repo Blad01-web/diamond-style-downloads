@@ -22,6 +22,7 @@
   <!-- Icône du site (Favicon doré) -->
   <link rel="icon" type="image/png" href="favicon.png" />
 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     :root{--bg:#050308;--panel:#120b1d;--line:rgba(176,118,255,.32);--gold:#d4af37;--light:#f6dc8a;--text:#f6f4ee;--muted:#b6adc6}
     *{box-sizing:border-box;margin:0;padding:0}
@@ -62,6 +63,8 @@
     .shots img{width:82%;height:auto;flex:none;border-radius:16px;scroll-snap-align:start;border:1px solid var(--line)}
     .card .subtitle{text-align:left;margin:0 0 18px;max-width:none}
     .social{margin-top:10px}
+    .btn-share,.btn-whatsapp{gap:8px}
+    .share-row i{font-size:18px}
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Diamond Style", "operatingSystem": "Android", "applicationCategory": "LifestyleApplication", "softwareVersion": "1.1", "description": "Téléchargez Diamond Style v1.1 pour Android : mode et style, vidéos, actualités, communauté et boutiques en ligne.", "url": "https://diamond-style-downloads.bladdiamond6.workers.dev/", "image": "https://diamond-style-downloads.bladdiamond6.workers.dev/logo.png", "screenshot": ["https://diamond-style-downloads.bladdiamond6.workers.dev/capture-1.jpg", "https://diamond-style-downloads.bladdiamond6.workers.dev/capture-2.jpg", "https://diamond-style-downloads.bladdiamond6.workers.dev/capture-3.jpg", "https://diamond-style-downloads.bladdiamond6.workers.dev/capture-4.jpg"], "downloadUrl": "https://github.com/Blad01-web/diamond-style-downloads/releases/download/v1.1/app-release.apk"}</script>
 </head>
@@ -92,15 +95,13 @@
     </a>
 
     <div class="share-row">
-      <button type="button" class="btn-share" id="shareBtn">Partager</button>
-      <a class="btn-whatsapp" href="https://wa.me/?text=T%C3%A9l%C3%A9chargez%20Diamond%20Style%20v1.1%20pour%20Android%20%3A%20https%3A%2F%2Fdiamond-style-downloads.bladdiamond6.workers.dev%2F" target="_blank" rel="noopener noreferrer">
-        WhatsApp
-      </a>
+      <button type="button" class="btn-share" id="shareBtn"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i>Partager</button>
+      <a class="btn-whatsapp" href="https://wa.me/?text=T%C3%A9l%C3%A9chargez%20Diamond%20Style%20v1.1%20pour%20Android%20%3A%20https%3A%2F%2Fdiamond-style-downloads.bladdiamond6.workers.dev%2F" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
     </div>
     <div class="share-row social">
-      <a class="btn-whatsapp" href="https://twitter.com/intent/tweet?text=D%C3%A9couvrez%20Diamond%20Style%20pour%20Android&amp;url=https%3A%2F%2Fdiamond-style-downloads.bladdiamond6.workers.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="Partager sur X">X</a>
-      <a class="btn-whatsapp" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdiamond-style-downloads.bladdiamond6.workers.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="Partager sur Facebook">Facebook</a>
-      <a class="btn-whatsapp" href="https://t.me/share/url?url=https%3A%2F%2Fdiamond-style-downloads.bladdiamond6.workers.dev%2F&amp;text=D%C3%A9couvrez%20Diamond%20Style%20pour%20Android" target="_blank" rel="noopener noreferrer" aria-label="Partager sur Telegram">Telegram</a>
+      <a class="btn-whatsapp" href="https://twitter.com/intent/tweet?text=D%C3%A9couvrez%20Diamond%20Style%20pour%20Android&amp;url=https%3A%2F%2Fdiamond-style-downloads.bladdiamond6.workers.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="Partager sur X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i>X</a>
+      <a class="btn-whatsapp" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdiamond-style-downloads.bladdiamond6.workers.dev%2F" target="_blank" rel="noopener noreferrer" aria-label="Partager sur Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i>Facebook</a>
+      <a class="btn-whatsapp" href="https://t.me/share/url?url=https%3A%2F%2Fdiamond-style-downloads.bladdiamond6.workers.dev%2F&amp;text=D%C3%A9couvrez%20Diamond%20Style%20pour%20Android" target="_blank" rel="noopener noreferrer" aria-label="Partager sur Telegram"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Telegram</a>
     </div>
     <div class="share-feedback" id="shareFeedback"></div>
 
